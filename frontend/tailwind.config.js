@@ -1,0 +1,67 @@
+/** @type {import('tailwindcss').Config} */
+export default {
+  content: ['./index.html', './src/**/*.{js,ts,jsx,tsx}'],
+  theme: {
+    extend: {
+      colors: {
+        primary: {
+          50: '#f0f0ff',
+          100: '#e0e0ff',
+          200: '#c7c7ff',
+          300: '#a5a4ff',
+          400: '#8583ff',
+          500: '#6b68ff',
+          600: '#5a4ef5',
+          700: '#4c3fd8',
+          800: '#3e34ae',
+          900: '#352f89',
+          950: '#201c53',
+        },
+        secondary: {
+          50: '#fdf4ff',
+          100: '#fbe8ff',
+          200: '#f6d0fe',
+          300: '#eda9fc',
+          400: '#e279f8',
+          500: '#d04ef0',
+          600: '#b330d0',
+          700: '#9523ac',
+          800: '#7a1f8d',
+          900: '#661d74',
+          950: '#440650',
+        },
+        dark: {
+          50: '#f6f6f9',
+          100: '#ececf2',
+          200: '#d4d4e2',
+          300: '#afafc8',
+          400: '#8484aa',
+          500: '#656590',
+          600: '#505077',
+          700: '#414162',
+          800: '#383852',
+          900: '#1a1a2e',
+          950: '#0d0d1a',
+        },
+      },
+      fontFamily: {
+        sans: ['Inter', 'system-ui', 'sans-serif'],
+        display: ['Poppins', 'system-ui', 'sans-serif'],
+      },
+      animation: {
+        'fade-in': 'fadeIn 0.5s ease-out',
+        'slide-up': 'slideUp 0.5s ease-out',
+        'slide-down': 'slideDown 0.3s ease-out',
+        shimmer: 'shimmer 1.5s infinite linear',
+      },
+      keyframes: {
+        fadeIn: { from: { opacity: 0 }, to: { opacity: 1 } },
+        slideUp: { from: { opacity: 0, transform: 'translateY(20px)' }, to: { opacity: 1, transform: 'translateY(0)' } },
+        slideDown: { from: { opacity: 0, transform: 'translateY(-10px)' }, to: { opacity: 1, transform: 'translateY(0)' } },
+        shimmer: { '0%': { backgroundPosition: '-200% 0' }, '100%': { backgroundPosition: '200% 0' } },
+      },
+      backdropBlur: { xs: '2px' },
+    },
+  },
+  plugins: [],
+};

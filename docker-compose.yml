@@ -1,0 +1,54 @@
+version: '3.8'
+
+services:
+  mongodb:
+    image: mongo:7.0
+    container_name: snappshoot-mongodb
+    ports:
+      - '27017:27017'
+    volumes:
+      - mongodb_data:/data/db
+    environment:
+      MONGO_INITDB_DATABASE: snappshoot
+    networks:
+      - snappshoot-network
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: snappshoot-backend
+    ports:
+      - '5000:5000'
+    environment:
+      NODE_ENV: production
+      MONGO_URI: mongodb://mongodb:27017/snappshoot
+      PORT: 5000
+    depends_on:
+      - mongodb
+    volumes:
+      - ./backend:/app
+      - /app/node_modules
+    networks:
+      - snappshoot-network
+    restart: unless-stopped
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: snappshoot-frontend
+    ports:
+      - '3000:80'
+    depends_on:
+      - backend
+    networks:
+      - snappshoot-network
+    restart: unless-stopped
+
+networks:
+  snappshoot-network:
+    driver: bridge
+
+volumes:
+  mongodb_data:
